@@ -80,6 +80,6 @@ h1.lot-title { font-size: clamp(1.6rem, 4vw, 2.4rem); font-weight: 600; line-hei
 @media (max-width: 600px) {
   nav { padding: 1rem; }
   .grid { margin: 2rem auto; padding: 0 1rem; grid-template-columns: 1fr; gap: 1rem; }
-  header.page-header, .lot-body, .lot-medium, .lot-nav { padding: 0 1rem; }
+  header.page-header, .lot-body, .lot-nav { padding: 0 1rem; }
   .lot-images { padding: 0 1rem; grid-template-columns: 1fr; }
 }
