@@ -81,5 +81,6 @@ h1.lot-title { font-size: clamp(1.6rem, 4vw, 2.4rem); font-weight: 600; line-hei
   nav { padding: 1rem; }
   .grid { margin: 2rem auto; padding: 0 1rem; grid-template-columns: 1fr; gap: 1rem; }
   header.page-header, .lot-body, .lot-nav { padding: 0 1rem; }
-  .lot-images { padding: 0 1rem; grid-template-columns: 1fr; }
+  .lot-images { padding: 0 1rem; grid-template-columns: 1fr; justify-items: center; }
+  .lot-images img { width: 100%; max-width: 400px; }
 }
