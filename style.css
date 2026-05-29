@@ -1,0 +1,85 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #faf9f7;
+  --fg: #1a1a1a;
+  --muted: #555;
+  --accent: #c8a96e;
+  --border: #e5e2dc;
+  --card-bg: #fff;
+  --max: 1100px;
+  --gap: 2rem;
+}
+body { background: var(--bg); color: var(--fg); font-family: 'Outfit', sans-serif; font-weight: 300; line-height: 1.6; }
+a { color: inherit; text-decoration: none; }
+
+/* NAV */
+nav { padding: 1.5rem var(--gap); border-bottom: 1px solid var(--border); display: flex; align-items: baseline; gap: 1rem; }
+nav .site-title { font-size: 1.1rem; letter-spacing: .06em; text-transform: uppercase; font-weight: 600; }
+nav .back { font-size: .85rem; color: var(--muted); }
+nav .back:hover { color: var(--fg); }
+
+/* INDEX GRID */
+.grid { max-width: var(--max); margin: 3rem auto; padding: 0 var(--gap);
+        display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.75rem; }
+.card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 6px; overflow: hidden;
+        transition: box-shadow .2s; cursor: pointer; }
+.card:hover { box-shadow: 0 4px 20px rgba(0,0,0,.08); }
+.card-img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; background: #f0ede8; }
+.card-img-placeholder { width: 100%; aspect-ratio: 4/3; background: #f0ede8; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: .8rem; }
+.card-body { padding: 1rem 1.1rem 1.2rem; }
+.card-lot { font-size: 14px; color: var(--muted); text-transform: uppercase; letter-spacing: .1em; margin-bottom: .3rem; font-weight: 400; }
+.card-title { font-size: 16px; font-weight: 500; }
+
+/* LOT PAGE HEADER */
+header.page-header { max-width: 700px; margin: 3.5rem auto 0; padding: 0 var(--gap); }
+.lot-label { font-size: 14px; color: var(--muted); text-transform: uppercase; letter-spacing: .1em; margin-bottom: .6rem; font-weight: 400; }
+h1.lot-title { font-size: clamp(1.6rem, 4vw, 2.4rem); font-weight: 600; line-height: 1.2; }
+
+/* BODY TEXT */
+.lot-body { max-width: 700px; margin: 0 auto 1rem; padding: 0 var(--gap); font-size: 16px; font-weight: 400; color: #333; }
+.lot-body p { margin-bottom: 1em; }
+.lot-body p:last-child { margin-bottom: 0; }
+.lot-body strong { font-weight: bold; }
+.lot-body em { font-style: italic; }
+.lot-body a { color: var(--accent); text-decoration: underline; }
+
+/* MEDIUM */
+.lot-medium { font-size: 16px; color: var(--muted); font-weight: 400; font-style: italic; margin-top: .5rem; margin-bottom: 24px; }
+
+/* IMAGES */
+.lot-images { max-width: var(--max); margin: 0 auto 2.5rem; padding: 0 var(--gap);
+              display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, max-content)); gap: 1rem;
+              justify-content: center; }
+.lot-images img { width: 320px; max-width: 100%; display: block; object-fit: cover; background: #f0ede8; }
+.lot-images.single { display: flex; justify-content: center; }
+.lot-images.single img { width: min(600px, 100%); }
+
+/* LIGHTBOX */
+#lb { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.92);
+      z-index: 1000; align-items: center; justify-content: center; gap: 1.5rem; }
+#lb.open { display: flex; }
+#lb-img { max-width: 80vw; max-height: 88vh; object-fit: contain; display: block; }
+#lb-close { position: absolute; top: 1.25rem; right: 1.5rem; background: none; border: none;
+            color: #fff; font-size: 2rem; cursor: pointer; line-height: 1; opacity: .7; }
+#lb-close:hover { opacity: 1; }
+#lb-prev, #lb-next { background: none; border: none; color: #fff; font-size: 2rem;
+                     cursor: pointer; padding: .5rem 1rem; opacity: .6; flex-shrink: 0; }
+#lb-prev:hover, #lb-next:hover { opacity: 1; }
+
+/* PREV/NEXT NAV */
+.lot-nav { max-width: 700px; margin: 0 auto 4rem; padding: 0 var(--gap);
+           display: flex; justify-content: space-between; gap: 1rem; }
+.lot-nav a { font-size: .9rem; color: var(--muted); border: 1px solid var(--border);
+             padding: .5rem 1.1rem; transition: all .15s; }
+.lot-nav a:hover { color: var(--fg); border-color: var(--fg); }
+.lot-nav .spacer { flex: 1; }
+
+@media (max-width: 600px) {
+  nav { padding: 1rem; }
+  .grid { margin: 2rem auto; padding: 0 1rem; grid-template-columns: 1fr; gap: 1rem; }
+  header.page-header, .lot-body, .lot-medium, .lot-nav { padding: 0 1rem; }
+  .lot-images { padding: 0 1rem; grid-template-columns: 1fr; }
+}
