@@ -115,6 +115,15 @@
   </div>
 </a>
 </div>
-<button id="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+<button id="back-to-top" aria-label="Back to top">↑</button>
+<script>
+(function() {
+  var btn = document.getElementById('back-to-top');
+  btn.addEventListener('click', function() { window.scrollTo({top: 0, behavior: 'smooth'}); });
+  window.addEventListener('scroll', function() {
+    btn.classList.toggle('visible', window.scrollY >= window.innerHeight);
+  }, {passive: true});
+})();
+</script>
 </body>
 </html>
