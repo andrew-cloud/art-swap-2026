@@ -79,7 +79,14 @@ h1.lot-title { font-size: clamp(1.6rem, 4vw, 2.4rem); font-weight: 600; line-hei
 .lot-nav a:hover { color: var(--fg); border-color: var(--fg); }
 .lot-nav .spacer { flex: 1; }
 
+/* BACK TO TOP */
+#back-to-top { display: none; position: fixed; bottom: 1.25rem; right: 1.25rem;
+               background: var(--fg); color: var(--bg); border: none; border-radius: 50%;
+               width: 44px; height: 44px; font-size: 1.1rem; cursor: pointer;
+               align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(0,0,0,.2); z-index: 100; }
+
 @media (max-width: 600px) {
+  #back-to-top { display: flex; }
   nav { padding: 1rem; }
   .grid { margin: 2rem auto; padding: 0 1rem; grid-template-columns: 1fr; gap: 1rem; }
   header.page-header, .lot-body, .lot-nav { padding: 0 1rem; }
